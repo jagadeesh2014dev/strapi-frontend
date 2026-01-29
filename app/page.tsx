@@ -16,12 +16,11 @@ export type TBlocks = IHeroSectionProps | IFeaturesSectionProps;
 function blockRenderer(block: TBlocks, index: number) {
   switch (block.__component) {
     case "layout.hero-section":
-      return <HeroSection key={index} data={block as IHeroSectionProps} />;
+      return <HeroSection key={index} data={block} />;
+
     case "layout.features-section":
-      console.log("Sections data:", block);
-      return (
-        <FeaturesSection key={index} data={block as IFeaturesSectionProps} />
-      );
+      return <FeaturesSection key={index} data={block} />;
+
     default:
       return null;
   }
@@ -30,7 +29,9 @@ function blockRenderer(block: TBlocks, index: number) {
 export default async function Home() {
   const homePageData = await loaders.getHomePageData();
   const data = validateApiResponse(homePageData, "home page");
-  const { blocks } = data;
+
+  // ✅ IMPORTANT FIX HERE
+  const { blocks }: { blocks: TBlocks[] } = data;
 
   return (
     <main>{blocks.map((block, index) => blockRenderer(block, index))}</main>
